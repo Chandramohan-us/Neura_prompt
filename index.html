@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Prompt Generator | DeepSeek AI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Include Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="neon-text">
+                <i class="fas fa-robot"></i>
+                Image Prompt Generator
+            </h1>
+            <p class="subtitle">Upload an image and get AI-generated text prompts using DeepSeek Vision API</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Drag & Drop Image Here</h3>
+                    <p>or click to browse files</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <p class="file-types">Supported: JPG, PNG, WebP, GIF (Max 5MB)</p>
+                </div>
+                <div class="selected-image" id="selectedImage" style="display: none;">
+                    <img id="previewImage" src="" alt="Selected image">
+                    <button class="btn btn-secondary" id="changeImageBtn">
+                        <i class="fas fa-sync-alt"></i> Change Image
+                    </button>
+                </div>
+            </section>
+
+            <!-- API Key Input -->
+            <section class="api-key-section">
+                <div class="input-group">
+                    <label for="apiKey">
+                        <i class="fas fa-key"></i> DeepSeek API Key
+                    </label>
+                    <input type="password" id="apiKey" placeholder="Enter your DeepSeek API key...">
+                    <small>Your API key is stored locally and never sent to our servers</small>
+                </div>
+            </section>
+
+            <!-- Generate Button -->
+            <section class="action-section">
+                <button class="btn btn-primary" id="generateBtn" disabled>
+                    <i class="fas fa-magic"></i> Generate Prompt
+                </button>
+            </section>
+
+            <!-- Loading Animation -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing image with DeepSeek AI...</p>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h3 class="neon-text">
+                    <i class="fas fa-comment-alt"></i>
+                    Generated Prompt
+                </h3>
+                <div class="output-box">
+                    <div class="output-text" id="outputText"></div>
+                    <div class="output-actions">
+                        <button class="btn btn-success" id="copyBtn">
+                            <i class="fas fa-copy"></i> Copy Prompt
+                        </button>
+                        <button class="btn btn-warning" id="regenerateBtn">
+                            <i class="fas fa-redo"></i> Regenerate
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-message" id="errorMessage"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by DeepSeek Vision API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
